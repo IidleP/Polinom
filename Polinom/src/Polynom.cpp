@@ -111,7 +111,7 @@ Polynom Polynom::operator+(const Polynom& other) const {
         if (m1.deg.packed == m2.deg.packed) {
             double sum = m1.C + m2.C;
             if (sum != 0) {
-                result.addMonom(Monom(sum, m1.getX(), m1.getY(), m1.getZ()));
+                result.addMonomLast(Monom(sum, m1.getX(), m1.getY(), m1.getZ()));
             }
             has1 = it1.hasNext();
             has2 = it2.hasNext();
@@ -119,25 +119,25 @@ Polynom Polynom::operator+(const Polynom& other) const {
             if (has2) m2 = it2.next();
         }
         else if (m1.deg.packed < m2.deg.packed) {
-            result.addMonom(m1);
+            result.addMonomLast(m1);
             has1 = it1.hasNext();
             if (has1) m1 = it1.next();
         }
         else {
-            result.addMonom(m2);
+            result.addMonomLast(m2);
             has2 = it2.hasNext();
             if (has2) m2 = it2.next();
         }
     }
 
     while (has1) {
-        result.addMonom(m1);
+        result.addMonomLast(m1);
         has1 = it1.hasNext();
         if (has1) m1 = it1.next();
     }
 
     while (has2) {
-        result.addMonom(m2);
+        result.addMonomLast(m2);
         has2 = it2.hasNext();
         if (has2) m2 = it2.next();
     }
@@ -166,7 +166,7 @@ Polynom Polynom::operator-(const Polynom& other) const {
         if (m1.deg.packed == m2.deg.packed) {
             double diff = m1.C - m2.C;
             if (diff != 0) {
-                result.addMonom(Monom(diff, m1.getX(), m1.getY(), m1.getZ()));
+                result.addMonomLast(Monom(diff, m1.getX(), m1.getY(), m1.getZ()));
             }
             has1 = it1.hasNext();
             has2 = it2.hasNext();
@@ -174,25 +174,25 @@ Polynom Polynom::operator-(const Polynom& other) const {
             if (has2) m2 = it2.next();
         }
         else if (m1.deg.packed < m2.deg.packed) {
-            result.addMonom(m1);
+            result.addMonomLast(m1);
             has1 = it1.hasNext();
             if (has1) m1 = it1.next();
         }
         else {
-            result.addMonom(Monom(-m2.C, m2.getX(), m2.getY(), m2.getZ()));
+            result.addMonomLast(Monom(-m2.C, m2.getX(), m2.getY(), m2.getZ()));
             has2 = it2.hasNext();
             if (has2) m2 = it2.next();
         }
     }
 
     while (has1) {
-        result.addMonom(m1);
+        result.addMonomLast(m1);
         has1 = it1.hasNext();
         if (has1) m1 = it1.next();
     }
 
     while (has2) {
-        result.addMonom(Monom(-m2.C, m2.getX(), m2.getY(), m2.getZ()));
+        result.addMonomLast(Monom(-m2.C, m2.getX(), m2.getY(), m2.getZ()));
         has2 = it2.hasNext();
         if (has2) m2 = it2.next();
     }
@@ -305,4 +305,8 @@ void Polynom::print() const {
             }
         }
     }
+}
+void Polynom::addMonomLast(const Monom& m) {
+    if (m.isZero()) return;
+    monoms.addLast(m);
 }

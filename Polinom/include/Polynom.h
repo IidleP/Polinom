@@ -14,6 +14,7 @@ public:
     explicit Polynom(const std::string& expr);  
 
     void addMonom(const Monom& m);
+    void addMonomLast(const Monom& m);
     void removeAt(int index);
     int findMonom(int dx, int dy, int dz) const;
 
